@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://7105ohynf88f"]
+
+[node name="level" type="Node2D" unique_id=1851917501]
+
+[node name="Label" type="Label" parent="." unique_id=1289654516]
+offset_right = 717.0
+offset_bottom = 246.0
+theme_override_font_sizes/font_size = 30
+text = "Level_One"
