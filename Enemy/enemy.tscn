@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://olmw1c8k7h03"]
+
+[ext_resource type="Texture2D" uid="uid://cpup4trtjj7ye" path="res://mobs/HeroandOpponents_v1/1 Enemy/PNG/walk-1.png" id="1_7lg8n"]
+[ext_resource type="Script" uid="uid://b4x2r2gkffvk5" path="res://Enemy/enemy.gd" id="1_mqp78"]
+[ext_resource type="Texture2D" uid="uid://cx515m6mlrbxt" path="res://mobs/HeroandOpponents_v1/1 Enemy/PNG/walk-2.png" id="2_bhj4s"]
+[ext_resource type="Texture2D" uid="uid://s330sghj8ahn" path="res://mobs/HeroandOpponents_v1/1 Enemy/PNG/walk-3.png" id="3_x80y8"]
+[ext_resource type="Texture2D" uid="uid://cs4bd6vvbs28l" path="res://mobs/HeroandOpponents_v1/1 Enemy/PNG/walk-4.png" id="4_b2jem"]
+[ext_resource type="Texture2D" uid="uid://dcideoonqlthk" path="res://mobs/HeroandOpponents_v1/1 Enemy/PNG/walk-5.png" id="5_w0hey"]
+[ext_resource type="Texture2D" uid="uid://h2qb74vi4tdd" path="res://mobs/HeroandOpponents_v1/1 Enemy/PNG/walk-6.png" id="6_5attm"]
+[ext_resource type="Texture2D" uid="uid://d1dxa2bva6u86" path="res://mobs/HeroandOpponents_v1/1 Enemy/PNG/hit-3.png" id="7_atdgw"]
+[ext_resource type="Texture2D" uid="uid://bs4g6ir7h80io" path="res://mobs/HeroandOpponents_v1/1 Enemy/PNG/dead-1.png" id="8_fo6ny"]
+[ext_resource type="Texture2D" uid="uid://bohmilc5r6r6l" path="res://mobs/HeroandOpponents_v1/1 Enemy/PNG/dead-2.png" id="9_pxcm6"]
+[ext_resource type="Texture2D" uid="uid://ci5x67yc0761q" path="res://mobs/HeroandOpponents_v1/1 Enemy/PNG/dead-3.png" id="10_ot1mk"]
+[ext_resource type="Texture2D" uid="uid://i6jummbwixy8" path="res://mobs/HeroandOpponents_v1/1 Enemy/PNG/dead-4.png" id="11_oev80"]
+[ext_resource type="Texture2D" uid="uid://d0esvyf26i41i" path="res://mobs/HeroandOpponents_v1/1 Enemy/PNG/idle-1.png" id="12_ige6g"]
+[ext_resource type="Texture2D" uid="uid://prgpnqvdn038" path="res://mobs/HeroandOpponents_v1/1 Enemy/PNG/idle-2.png" id="13_1vbej"]
+[ext_resource type="Texture2D" uid="uid://dheyow5vpdd5l" path="res://mobs/HeroandOpponents_v1/1 Enemy/PNG/idle-3.png" id="14_ai0k7"]
+[ext_resource type="Texture2D" uid="uid://bvlvkbw0agmgu" path="res://mobs/HeroandOpponents_v1/1 Enemy/PNG/idle-4.png" id="15_3ufdl"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0gi3f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_7lg8n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_bhj4s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_x80y8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_b2jem")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_w0hey")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_5attm")
+}],
+"loop": true,
+"name": &"Run",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_atdgw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_fo6ny")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_pxcm6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ot1mk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_oev80")
+}],
+"loop": false,
+"name": &"death",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_ige6g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_1vbej")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_ai0k7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_3ufdl")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"idle_1",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2kf1c"]
+radius = 18.999998
+height = 51.99999
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mqp78"]
+radius = 168.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mqp78"]
+size = Vector2(13, 5)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1833326925]
+script = ExtResource("1_mqp78")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1806918471]
+position = Vector2(1, -18.000002)
+scale = Vector2(0.9992559, 0.9166668)
+sprite_frames = SubResource("SpriteFrames_0gi3f")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(18.08, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=824777040]
+position = Vector2(0, 4.7683716e-07)
+scale = Vector2(1.0000001, 1.0000001)
+shape = SubResource("CapsuleShape2D_2kf1c")
+
+[node name="Detector" type="Area2D" parent="." unique_id=1443192539]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detector" unique_id=684113997]
+shape = SubResource("CircleShape2D_mqp78")
+
+[node name="Death" type="Area2D" parent="." unique_id=1579871174]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Death" unique_id=1415196391]
+position = Vector2(-3, -24)
+shape = SubResource("RectangleShape2D_mqp78")
+
+[connection signal="body_entered" from="Detector" to="." method="_on_detector_body_entered"]
+[connection signal="body_exited" from="Detector" to="." method="_on_detector_body_exited"]
+[connection signal="body_entered" from="Death" to="." method="_on_death_body_entered"]
